@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>PartRush: find the missing spare part, fast</title>
+<meta name="claude:search" content="PartRush is a demo marketplace where a factory with a stopped production line searches nearby dealers, factories and repair shops in Nagpur’s MIDC, MIHAN and Butibori belts for a missing spare part. Users type a messy request, see ranked matches on a radius map, track a supplier’s confirmation and delivery, and read an impact dashboard of downtime and rupees saved. A dark steel and brass industrial look, like a logistics control room.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1722;--s1:#13222f;--s2:#1b2f40;--ln:#29435b;--tx:#e8eef3;--mu:#91a8ba;--ac:#e0a04a;--acx:#1b1205;--ok:#4fd1a1;--bad:#ff8a7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#eceff3;--s1:#fff;--s2:#e3e9ee;--ln:#c8d3dd;--tx:#14212c;--mu:#52687a;--ac:#a8630f;--acx:#fff;--ok:#0b7f5a;--bad:#c4372a}}
+:root[data-theme="light"]{color-scheme:light;--bg:#eceff3;--s1:#fff;--s2:#e3e9ee;--ln:#c8d3dd;--tx:#14212c;--mu:#52687a;--ac:#a8630f;--acx:#fff;--ok:#0b7f5a;--bad:#c4372a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.55 "IBM Plex Sans",system-ui,sans-serif;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:44px 44px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:var(--bg);opacity:.93;z-index:-1}
+h1,h2,h3,.num{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px;flex-wrap:wrap}
+.logo{font:700 20px "Space Grotesk";display:flex;gap:10px;align-items:center}.logo b{width:26px;height:26px;border-radius:7px;background:var(--ac);display:grid;place-items:center;color:var(--acx);font-size:14px}
+nav{display:flex;gap:4px;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:4px}
+nav button{background:none;border:0;color:var(--mu);font:500 14px inherit;padding:9px 14px;border-radius:9px;cursor:pointer;min-height:40px}
+nav button[aria-selected=true]{background:var(--s2);color:var(--tx)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.04;margin:18px 0 12px;max-width:15ch}
+.lead{color:var(--mu);max-width:46ch;margin:0 0 20px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start;padding-bottom:24px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:18px}
+textarea,input{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:12px;font:inherit}
+textarea{min-height:84px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--ln);background:var(--s2);color:var(--tx);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}
+.tag{display:inline-flex;gap:6px;align-items:center;border-radius:99px;padding:3px 10px;font-size:12.5px;background:var(--s2);color:var(--mu)}
+.tag.g{color:var(--ok)}.tag.a{color:var(--ac)}.tag.r{color:var(--bad)}
+.btn{background:var(--ac);color:var(--acx);border:0;border-radius:10px;padding:11px 18px;font:600 14.5px inherit;cursor:pointer;min-height:44px}
+.btn.o{background:none;color:var(--tx);border:1px solid var(--ln)}
+.btn:disabled{opacity:.6;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+svg.map{width:100%;height:auto;display:block}
+.rg{fill:none;stroke:var(--ln);stroke-dasharray:3 5}.rt{fill:var(--mu);font-size:9px}
+.pin line{stroke:transparent}.pin circle{fill:var(--ln)}.pin text{fill:var(--tx);font-size:10px}
+.pin.on line{stroke:var(--ac);stroke-dasharray:4 3}.pin.on circle{fill:var(--ac)}
+.me{fill:var(--ok);animation:pl 2s infinite;transform-origin:200px 150px}.mt{fill:var(--ok);font-size:10px}
+@keyframes pl{50%{opacity:.45;transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.me{animation:none}}
+.res{display:grid;gap:12px;margin:14px 0}
+.hit{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center}
+.rk{font:700 22px "Space Grotesk";color:var(--ac)}
+.hit h3{margin:0;font-size:17px}.sub{color:var(--mu);font-size:13.5px}
+.eta{text-align:right}.eta .num{font-size:28px;font-weight:700}
+.bar{height:5px;border-radius:9px;background:var(--s2);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ac)}
+.steps{grid-column:1/-1;display:flex;gap:6px;margin-top:4px}
+.steps span{flex:1;font-size:12px;color:var(--mu);border-top:3px solid var(--ln);padding-top:6px}
+.steps .d{border-color:var(--ok);color:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.kpi .num{font-size:34px;font-weight:700;color:var(--ac);line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--ln)}th{color:var(--mu);font-weight:500}
+.tw{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ok);color:#04261b;padding:12px 18px;border-radius:12px;font-weight:600;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .25s}.toast.s{opacity:1}
+footer{color:var(--mu);font-size:13px;padding:26px 0 40px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.hit{grid-template-columns:34px 1fr}.eta{grid-column:2;text-align:left}}
+.al{position:fixed;inset:0;background:rgba(5,12,18,.9);display:grid;place-items:center;padding:20px;z-index:50}.al[hidden]{display:none}.al .card{max-width:420px;width:100%}.al h2{font-size:30px;margin:0 0 6px}label.chip{display:inline-flex;gap:6px;align-items:center}
+</style></head>
+<body><div class="w">
+<header><div class="logo"><b>P</b>PartRush</div>
+<nav role="tablist"><button role="tab" aria-selected="true" data-t="find">Find a part</button><button role="tab" aria-selected="false" data-t="shop">Be a shop</button><button role="tab" aria-selected="false" data-t="join">Add your stock</button><button role="tab" aria-selected="false" data-t="imp">Impact</button></nav></header>
+
+<section id="find">
+<div class="hero"><div>
+<h1>Line 3 is down. The part is 2 km away.</h1>
+<p class="lead">Type the request the way you would send it on WhatsApp. PartRush reads it, checks dealers, factories and repair shops around your MIDC, and ranks them by how soon the part reaches you.</p>
+<div class="card"><label for="q" class="sub">What does the line need?</label>
+<textarea id="q">Line 3 down, need 6205 bearing urgent, 4 pcs, within 2 hrs</textarea>
+<div class="chips" id="ex"></div>
+<div class="row"><button class="btn" id="go">Find the part</button><span id="und" class="row"></span></div></div></div>
+<div class="card"><div class="row" style="justify-content:space-between"><b>Nearby stock, 26 km radius</b><span class="sub" id="lv">Plant at centre</span></div>
+<svg class="map" viewBox="0 0 400 300" role="img" aria-label="Map of suppliers around your plant" id="map"></svg></div></div>
+<div id="out"></div><p class="sub" id="su"></p>
+</section>
+
+<section id="join" hidden>
+<h2 style="font-size:32px;margin:12px 0 6px">Add your stock, even from a messy register</h2>
+<p class="lead">Paste lines from an Excel sheet, a paper register you typed out, or a WhatsApp list. We match each line to a part family and quantity, and anything unclear stays as a note instead of blocking you.</p>
+<div class="card"><textarea id="reg" style="min-height:150px">SKF 6205 2RS - 12 pcs
+b68 belt 4 nos
+prox sensor lj12a3 qty: 9
+solenoid 24v valve x2
+hydraulic hose 1m - 5
+Omron E3Z D62 - 3 pcs</textarea>
+<div class="row" style="margin-top:12px"><button class="btn" id="rd">Read my stock</button><button class="btn o" id="add" disabled>Add to the network</button></div>
+<div class="tw" id="rt" style="margin-top:12px"></div></div></section>
+
+<section id="imp" hidden>
+<h2 style="font-size:32px;margin:12px 0 6px">Downtime saved</h2>
+<p class="lead">Compared with the typical wait of 40 hours for an out-of-stock part. Change the cost of a stopped hour to match your plant.</p>
+<div class="card row"><label for="cph">Cost per hour of line downtime (₹)</label><input id="cph" type="number" value="45000" style="max-width:160px"></div>
+<div class="kpis" id="kp"></div>
+<div class="card"><b>Recent rescues</b><div class="tw"><table id="hist"></table></div></div></section>
+<section id="shop" hidden><h2 style="font-size:32px;margin:12px 0 6px">Be a shop on this phone</h2>
+<p class="lead">Pick the parts you stock. When a plant requests one, this phone beeps, vibrates and asks you to confirm. Your reply shows live on the plant’s screen.</p>
+<div class="card" id="sf"><label class="sub" for="sn">Shop name</label><input id="sn" placeholder="For example, Sharma Bearings"><label class="sub" for="sa">Area</label><input id="sa" value="Nagpur"><label class="sub" for="sq">Units of each part in stock</label><input id="sq" type="number" value="10"><div class="chips" id="sp"></div><button class="btn" id="sj">Go live</button></div>
+<div class="card" id="sl" hidden><b id="sm"></b></div></section>
+<footer>Demo prototype with sample suppliers. Matching, ranking and tracking run in your browser. In production, stock lists would come from uploads and supplier replies by WhatsApp or SMS.</footer></div>
+<div class="al" id="al" hidden></div><div class="toast" id="ts" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
+const F={b6205:["Ball bearing 6205",["6205"]],b6308:["Ball bearing 6308",["6308"]],vb68:["V-belt B-68",["b68","vbelt"]],prox:["Proximity sensor LJ12A3",["lj12a3","proximity","proxsensor"]],sol:["Solenoid valve 24V",["solenoid"]],e3z:["Omron sensor E3Z",["e3z","photoelectric"]],cont:["Contactor 3RT2025",["3rt20","contactor"]],seal:["Oil seal 45x62x8",["45x62x8","oilseal"]]};
+const fam=t=>{t=norm(t);for(const k in F)if(F[k][1].some(a=>t.includes(a)))return k};
+const S=[{id:1,n:"Vidarbha Bearings & Tools",t:"Dealer",a:"Hingna MIDC",km:2.1,g:205,r:4,s:4.9,v:1},{id:2,n:"Raut Precision Works",t:"Factory",a:"Hingna MIDC",km:5.6,g:40,r:11,s:4.6,v:1},{id:3,n:"Wadi Motor & Repair",t:"Repair shop",a:"Wadi",km:9.4,g:100,r:9,s:4.3,v:0},{id:4,n:"Ambazari Hydraulics",t:"Repair shop",a:"Ambazari",km:12.3,g:330,r:6,s:4.5,v:1},{id:5,n:"Sadar Industrial Supplies",t:"Dealer",a:"Sadar",km:14.8,g:75,r:5,s:4.7,v:1},{id:6,n:"Khapri Auto Components",t:"Factory",a:"MIHAN",km:17.2,g:250,r:14,s:4.4,v:1},{id:7,n:"Butibori Forge Pvt Ltd",t:"Factory",a:"Butibori MIDC",km:24.1,g:160,r:18,s:4.1,v:0},{id:8,n:"Kalmeshwar Agro Tools",t:"Factory",a:"Kalmeshwar MIDC",km:26,g:295,r:22,s:4,v:0}];
+const I=[[1,"b6205","SKF 6205-2RS bearing",40,""],[1,"vb68","Fenner V belt B-68",12,""],[1,"b6308","6308 ZZ NBC",8,"ZZ metal shield instead of rubber seal, fine for dry, low-dust duty"],[1,"cont","Siemens 3RT2025-1AP00",3,""],[2,"b6205","6205 ZZ (stock reg. pg 4)",6,"ZZ metal shield instead of 2RS rubber seal, fine for low-dust duty"],[2,"prox","LJ12A3-4-Z/BX prox sensor",10,""],[2,"sol","24V solenoid 1/2 in brass",2,""],[3,"b6205","bearing 6205 2RS (used, tested)",3,"Reconditioned and bench-tested unit"],[3,"seal","oil seal 45*62*8 NBR",20,""],[3,"vb68","B68 belt",2,""],[4,"sol","Solenoid valve 24VDC 1/2 in",5,""],[4,"seal","Oil seal 45x62x8 Viton",9,""],[5,"e3z","Omron E3Z-D62 photoelectric",7,""],[5,"prox","Proximity sensor PNP LJ12A3",15,""],[5,"b6308","SKF 6308-2RS1",20,""],[5,"vb68","B-68 V belt Gates",30,""],[6,"b6205","FAG 6205.2RSR",25,""],[6,"e3z","E3Z photoelectric NPN",2,""],[7,"b6308","6308 bearing",50,""],[7,"cont","Contactor 3RT2025 24A",4,""],[8,"sol","Solenoid 24V valve",1,""],[8,"b6205","6205",100,""]];
+const H=[{p:"SKF 6205 bearing",s:"Vidarbha Bearings & Tools",m:31},{p:"Solenoid valve 24V",s:"Ambazari Hydraulics",m:58},{p:"Proximity sensor LJ12A3",s:"Sadar Industrial Supplies",m:74}];
+const EX=["Line 3 down, need 6205 bearing urgent, 4 pcs, within 2 hrs","B68 belt asap x2","lj12a3 proximity sensor 6 nos","solenoid 24v valve urgent, 2 pcs","3RT2025 contactor 2 nos"];
+const fm=m=>m<60?m+" min":(m/60).toFixed(1)+" h";
+let cur,hits=[],T={},pend=[];
+function parse(t){const q=(t.match(/(\d+)\s*(?:pcs|pc|nos|no|units?)\b/i)||t.match(/\bx\s*(\d+)/i)||[])[1],h=(t.match(/(\d+)\s*(?:hrs?|hours?)/i)||[])[1];return{f:fam(t),q:+q||1,u:/urgent|asap|line down|stopped|immediately|now/i.test(t),h:h?+h:null}}
+function find(p){return S.map(s=>{const rows=I.filter(r=>r[0]==s.id&&r[1]==p.f).sort((a,b)=>(!!a[4]-!!b[4])||b[3]-a[3]);if(!rows.length)return;const r=rows[0],eta=Math.round(s.r+10+s.km*2.4),short=r[3]<p.q;return{s,r,eta,short,sc:Math.max(38,Math.min(99,Math.round(100-eta/2.2+(r[4]?0:6)+s.s*2+(s.v?4:0)-(short?18:0))))}}).filter(Boolean).sort((a,b)=>b.sc-a.sc)}
+function run(){const t=$("#q").value;cur=parse(t);T={};hits=cur.f?find(cur):[];
+$("#und").innerHTML=cur.f?`<span class="tag a">${F[cur.f][0]}</span><span class="tag">Qty ${cur.q}</span><span class="tag ${cur.u?'r':''}">${cur.u?'Urgent':'Normal'}</span>${cur.h?`<span class="tag">Needed in ${cur.h} h</span>`:''}`:`<span class="tag r">Part not recognised. Try a part number such as 6205 or LJ12A3.</span>`;draw()}
+function draw(){const o=$("#out");if(!cur.f){o.innerHTML="";map();return}
+o.innerHTML=`<h2 style="font-size:26px;margin:8px 0 0">${hits.length} nearby sources hold ${F[cur.f][0]}</h2><div class="sub">Ranked by delivery time, stock match and trust. Their own labels are shown so you can see how messy records were matched.</div><div class="res">`+hits.map((h,i)=>{const s=h.s,st=T[s.id],late=cur.h&&h.eta>cur.h*60;return`<div class="card hit"><div class="rk">${i+1}</div><div><h3>${esc(s.n)}${s.live?' <span class="tag g">Live phone</span>':''}</h3><div class="sub">${esc(s.t)} in ${esc(s.a)}, ${s.km} km away. Listed as “${esc(h.r[2])}”, ${h.r[3]} in stock${h.short?` (need ${cur.q})`:''}</div><div class="bar"><i style="width:${h.sc}%"></i></div><div class="row"><span class="tag a">Match ${h.sc}</span>${s.v?'<span class="tag g">Verified</span>':'<span class="tag">Not yet verified</span>'}<span class="tag">Replies in ~${s.r} min</span><span class="tag">★ ${s.s}</span>${h.short?'<span class="tag r">Partial stock</span>':''}${late?'<span class="tag r">Misses your deadline</span>':''}</div>${h.r[4]?`<div class="sub" style="margin-top:6px">Compatible substitute: ${h.r[4]}.</div>`:''}</div>
+<div class="eta"><div class="num">${fm(E[s.id]||h.eta)}</div><div class="sub">to your gate</div><button class="btn" style="margin-top:8px" data-r="${s.id}" ${st!=null?'disabled':''}>${st==null?'Request now':st<0?'Declined':st>=3?'Delivered':'In progress'}</button></div>
+${st!=null?`<div class="steps">${["Alert sent","Stock confirmed","Rider dispatched","Delivered"].map((x,k)=>`<span class="${k<=st?'d':''}">${x}</span>`).join("")}</div>`:''}</div>`}).join("")+(hits.length?'':'<div class="card">No nearby holder yet. In production, PartRush would alert every verified supplier in the cluster.</div>')+"</div>";map()}
+function map(){const on=new Set(hits.map(h=>h.s.id));let o="";[5,13,26].forEach(k=>o+=`<circle cx="200" cy="150" r="${k*5}" class="rg"/><text x="${203+k*5}" y="146" class="rt">${k} km</text>`);
+S.forEach(s=>{const a=s.g*Math.PI/180,x=200+s.km*5*Math.cos(a),y=150+s.km*5*Math.sin(a),n=on.has(s.id);o+=`<g class="pin${n?' on':''}"><line x1="200" y1="150" x2="${x}" y2="${y}"/><circle cx="${x}" cy="${y}" r="${n?6:4}"/>${n?`<text x="${x+9}" y="${y+4}">${esc(s.n.split(" ")[0])}</text>`:""}</g>`});
+$("#map").innerHTML=o+`<circle cx="200" cy="150" r="8" class="me"/><text x="212" y="168" class="mt">Your plant</text>`}
+function toast(m){const t=$("#ts");t.textContent=m;t.classList.add("s");setTimeout(()=>t.classList.remove("s"),3200)}
+function req(id){if(T[id]!=null)return;const h0=hits.find(x=>x.s.id==id);if(h0&&h0.s.live){const rid=Math.random().toString(36).slice(2,8);RQ[rid]={id,f:cur.f,n:h0.s.n,eta:h0.eta};T[id]=0;draw();send({t:"req",d:{rid,sid:h0.s.sid,f:cur.f,q:cur.q,u:cur.u}});return}T[id]=0;draw();const iv=setInterval(()=>{T[id]++;draw();if(T[id]>=3){clearInterval(iv);const h=hits.find(x=>x.s.id==id);H.unshift({p:F[cur.f][0],s:h.s.n,m:h.eta});imp();toast(`${F[cur.f][0]} from ${h.s.n} arrives in about ${fm(h.eta)}`)}},1300)}
+function imp(){const c=+$("#cph").value||0,sv=H.map(x=>40-x.m/60),tot=sv.reduce((a,b)=>a+b,0);
+$("#kp").innerHTML=[["Parts found",H.length],["Average time to part",fm(Math.round(H.reduce((a,b)=>a+b.m,0)/H.length))],["Downtime saved",tot.toFixed(0)+" h"],["Money saved","₹"+Math.round(tot*c).toLocaleString("en-IN")]].map(k=>`<div class="card kpi"><div class="num">${k[1]}</div><div class="sub">${k[0]}</div></div>`).join("");
+$("#hist").innerHTML="<tr><th>Part</th><th>Supplied by</th><th>Time to part</th><th>Saved</th></tr>"+H.map((x,i)=>`<tr><td>${x.p}</td><td>${esc(x.s)}</td><td>${fm(x.m)}</td><td>₹${Math.round(sv[i]*c).toLocaleString("en-IN")}</td></tr>`).join("")}
+function readReg(){pend=[];const rows=$("#reg").value.split("\n").filter(l=>l.trim()).map(l=>{const f=fam(l),q=(l.match(/(\d+)\s*(?:pcs|pc|nos|no|units?)\b/i)||l.match(/qty[:\s]*(\d+)/i)||l.match(/\bx\s*(\d+)/i)||l.match(/[-:]\s*(\d+)\s*$/)||[])[1];if(f&&q)pend.push([9,f,l.trim(),+q,""]);return`<tr><td>${esc(l)}</td><td>${f?F[f][0]:"Not in catalogue yet"}</td><td>${q||"?"}</td><td>${f&&q?'<span class="tag g">Ready</span>':'<span class="tag r">Kept as a note</span>'}</td></tr>`});
+$("#rt").innerHTML="<table><tr><th>Your line</th><th>Understood as</th><th>Qty</th><th>Status</th></tr>"+rows.join("")+"</table>";$("#add").disabled=!pend.length}
+$("#add").onclick=()=>{if(!S.find(s=>s.id==9))S.push({id:9,n:"Your shop (just joined)",t:"Repair shop",a:"Hingna MIDC",km:6.2,g:150,r:7,s:4.2,v:0});pend.forEach(r=>I.push(r));toast(`${pend.length} items are now visible to nearby plants`);pend=[];$("#add").disabled=true;run()};
+$("#rd").onclick=readReg;$("#go").onclick=run;$("#cph").oninput=imp;
+$("#out").onclick=e=>{const b=e.target.closest("[data-r]");if(b)req(+b.dataset.r)};
+$("#ex").innerHTML=EX.map(x=>`<button class="chip">${x}</button>`).join("");
+$("#ex").onclick=e=>{if(e.target.className=="chip"){$("#q").value=e.target.textContent;run()}};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x==b));["find","join","imp","shop"].forEach(id=>$("#"+id).hidden=id!=b.dataset.t)});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const E={},RQ={},LID={};let ws,mySid,ac,mine=null,joined=null;
+const send=m=>ws&&ws.readyState==1&&ws.send(JSON.stringify(m));
+function conn(){if(!location.protocol.startsWith("http"))return;ws=new WebSocket((location.protocol=="https:"?"wss":"ws")+"://"+location.host);
+ws.onopen=()=>joined&&send({t:"join",d:joined});
+ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}const d=m.d;
+if(m.t=="me")mySid=m.sid;
+else if(m.t=="shops"){for(let i=S.length;i--;)if(S[i].live)S.splice(i,1);for(let i=I.length;i--;)if(I[i][0]>=100)I.splice(i,1);
+m.l.forEach(x=>{const id=LID[x.sid]=LID[x.sid]||100+Object.keys(LID).length;S.push({id,n:x.n,t:"Live phone shop",a:x.a,km:x.km,g:x.g,r:3,s:4.8,v:1,live:1,sid:x.sid});x.stock.forEach(k=>F[k.f]&&I.push([id,k.f,k.l,k.q,""]))});
+$("#lv").textContent=m.l.length?m.l.length+" phone shop"+(m.l.length>1?"s":"")+" online":"Plant at centre";if(cur&&cur.f){hits=find(cur);draw()}}
+else if(m.t=="req"&&d.sid==mySid)alertShop(d);
+else if(m.t=="rep"&&RQ[d.rid]){const q=RQ[d.rid];T[q.id]=d.ok?1:-1;if(d.ok)E[q.id]=+d.eta||q.eta;draw()}
+else if(m.t=="stage"&&RQ[d.rid]){const q=RQ[d.rid];T[q.id]=d.st;draw();if(d.st==3){H.unshift({p:F[q.f][0],s:q.n,m:E[q.id]||q.eta});imp();toast(F[q.f][0]+" delivered by "+q.n)}}};
+ws.onclose=()=>setTimeout(conn,2000)}
+$("#sp").innerHTML=Object.keys(F).map(k=>`<label class="chip"><input type="checkbox" value="${k}" style="width:auto"> ${F[k][0]}</label>`).join("");
+$("#sj").onclick=()=>{const st=[...document.querySelectorAll("#sp input:checked")].map(c=>({f:c.value,l:F[c.value][0],q:+$("#sq").value||5}));if(!st.length)return toast("Pick at least one part you stock");
+try{ac=new(window.AudioContext||window.webkitAudioContext)();window.Notification&&Notification.requestPermission()}catch(e){}
+const n=$("#sn").value.trim()||"Phone shop";joined={n,a:$("#sa").value||"Nagpur",stock:st};send({t:"join",d:joined});$("#sf").hidden=true;$("#sl").hidden=false;$("#sm").textContent=n+" is live. Keep this screen open to receive requests."};
+function beep(){try{[0,.25,.5].forEach(t=>{const o=ac.createOscillator();o.connect(ac.destination);o.frequency.value=880;o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.15)})}catch(e){}}
+function alertShop(d){const nm=F[d.f]?F[d.f][0]:"a part";mine=d;beep();navigator.vibrate&&navigator.vibrate([300,150,300,150,300]);
+try{Notification.permission=="granted"&&new Notification("PartRush: "+nm,{body:(+d.q)+" needed"+(d.u?", line down":"")})}catch(e){}
+const a=$("#al");a.hidden=false;a.innerHTML=`<div class="card"><h2>${esc(nm)}</h2><p>${+d.q} needed${d.u?", and the production line is down":""}. Can you supply it?</p><div class="row" id="ab"><button class="btn" data-e="15">I have it, 15 min</button><button class="btn" data-e="30">I have it, 30 min</button><button class="btn o" data-e="0">Can’t supply</button></div></div>`}
+$("#al").onclick=e=>{const b=e.target.closest("button");if(!b||!mine)return;const a=$("#al");
+if(b.dataset.e!=null){const ok=+b.dataset.e>0;send({t:"rep",d:{rid:mine.rid,ok,eta:+b.dataset.e}});if(!ok){a.hidden=true;mine=null;return}a.querySelector("#ab").innerHTML='<button class="btn" data-s="2">Dispatched</button>'}
+else if(b.dataset.s=="2"){send({t:"stage",d:{rid:mine.rid,st:2}});a.querySelector("#ab").innerHTML='<button class="btn" data-s="3">Mark delivered</button>'}
+else if(b.dataset.s=="3"){send({t:"stage",d:{rid:mine.rid,st:3}});a.hidden=true;mine=null;toast("Delivery confirmed")}};
+if(location.protocol.startsWith("http"))$("#su").textContent="Judges: open "+location.origin+"/?shop on a phone, tap Go live, then request their shop from the results.";
+if(/[?&]shop/.test(location.search))document.querySelector("nav button[data-t=shop]").click();
+conn();run();imp();readReg();
+</script></body></html>
